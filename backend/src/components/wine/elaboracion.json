@@ -1,0 +1,77 @@
+{
+  "collectionName": "components_wine_elaboracions",
+  "info": {
+    "displayName": "Elaboración",
+    "icon": "brush"
+  },
+  "options": {},
+  "attributes": {
+    "harvestDate": {
+      "type": "date"
+    },
+    "harvestMethod": {
+      "type": "string"
+    },
+    "harvestDayType": {
+      "type": "enumeration",
+      "enum": [
+        "Día Flor",
+        "Día Fruta",
+        "Día Raíz",
+        "Día Hoja"
+      ]
+    },
+    "vinification": {
+      "type": "blocks"
+    },
+    "agingDescription": {
+      "type": "blocks"
+    },
+    "barrelFillingDate": {
+      "type": "date"
+    },
+    "barrelFillingDayType": {
+      "type": "enumeration",
+      "enum": [
+        "Día Flor",
+        "Día Fruta",
+        "Día Raíz",
+        "Día Hoja"
+      ]
+    },
+    "barrelEmptyingDate": {
+      "type": "date"
+    },
+    "barrelEmptyingDayType": {
+      "type": "enumeration",
+      "enum": [
+        "Día Flor",
+        "Día Fruta",
+        "Día Raíz",
+        "Día Hoja"
+      ]
+    },
+    "bottlingDate": {
+      "type": "date"
+    },
+    "bottlingDayType": {
+      "type": "enumeration",
+      "enum": [
+        "Día Flor",
+        "Día Fruta",
+        "Día Raíz",
+        "Día Hoja"
+      ]
+    },
+    "bottlesProduced": {
+      "type": "integer"
+    },
+    "bottleDescription": {
+      "type": "text"
+    },
+    "sealing": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}

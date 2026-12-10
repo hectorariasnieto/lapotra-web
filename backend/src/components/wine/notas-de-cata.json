@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_wine_notas_de_catas",
+  "info": {
+    "displayName": "Notas de cata",
+    "icon": "quote"
+  },
+  "options": {},
+  "attributes": {
+    "visual": {
+      "type": "text"
+    },
+    "aroma": {
+      "type": "text"
+    },
+    "palate": {
+      "type": "text"
+    },
+    "pairing": {
+      "type": "text"
+    },
+    "servingTemperature": {
+      "type": "string"
+    },
+    "agingPotential": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

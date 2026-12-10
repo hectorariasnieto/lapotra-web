@@ -1,0 +1,73 @@
+{
+  "kind": "collectionType",
+  "collectionName": "vintages",
+  "info": {
+    "singularName": "vintage",
+    "pluralName": "vintages",
+    "displayName": "Añada"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "year": {
+      "type": "integer",
+      "required": true
+    },
+    "grapeVariety": {
+      "type": "string"
+    },
+    "alcohol": {
+      "type": "decimal"
+    },
+    "bottleImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "technicalSheet": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files"
+      ]
+    },
+    "nutritionalInformation": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files"
+      ]
+    },
+    "current": {
+      "type": "boolean",
+      "default": false
+    },
+    "vino": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::wine.wine",
+      "inversedBy": "anadas"
+    },
+    "production": {
+      "type": "component",
+      "component": "wine.elaboracion",
+      "repeatable": false
+    },
+    "tasting": {
+      "type": "component",
+      "component": "wine.notas-de-cata",
+      "repeatable": false
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "kind": "collectionType",
+  "collectionName": "wines",
+  "info": {
+    "singularName": "wine",
+    "pluralName": "wines",
+    "displayName": "Vino"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true
+    },
+    "summary": {
+      "type": "text"
+    },
+    "description": {
+      "type": "blocks"
+    },
+    "wineType": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "tinto",
+        "blanco",
+        "rosado",
+        "espumoso"
+      ]
+    },
+    "coverImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "gallery": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0
+    },
+    "parajes": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::site.site",
+      "mappedBy": "vinos"
+    },
+    "anadas": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::vintage.vintage",
+      "mappedBy": "vino"
+    }
+  }
+}
