@@ -1,4 +1,4 @@
-
+import type { BlocksContent } from "@strapi/blocks-react-renderer";
 import type { StrapiDocument } from "./strapi";
 import type { StrapiMedia } from "./media";
 import type { Wine } from "./wine";
@@ -14,8 +14,8 @@ export interface Production {
   harvestDate: string | null;
   harvestMethod: string | null;
   harvestDayType: BiodynamicDay | null;
-  vinification: unknown[] | null;
-  agingDescription: unknown[] | null;
+  vinification: BlocksContent | null;
+  agingDescription: BlocksContent | null;
   barrelFillingDate: string | null;
   barrelFillingDayType: BiodynamicDay | null;
   barrelEmptyingDate: string | null;

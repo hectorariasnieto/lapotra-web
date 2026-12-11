@@ -1,6 +1,7 @@
-
+import RichText from "@/components/RichText";
 import { notFound } from "next/navigation";
 import { getWines } from "@/lib/wines";
+import Link from "next/link";
 
 export async function generateStaticParams() {
   const wines = await getWines();
@@ -28,11 +29,20 @@ export default async function WinePage({
     notFound();
   }
 
-  return (
-    <main>
-      <h1>{wine.name}</h1>
-      <p>{wine.summary}</p>
-      <p>Tipo: {wine.wineType}</p>
-    </main>
-  );
+  
+return (
+  <main>
+    <Link href="/">Volver al inicio</Link>
+
+    <h1>{wine.name}</h1>
+    <p>{wine.summary}</p>
+    <p>Tipo: {wine.wineType}</p>
+
+    <section>
+      <h2>Descripción</h2>
+      <RichText content={wine.description} />
+    </section>
+  </main>
+);
+
 }

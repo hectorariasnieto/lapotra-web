@@ -1,6 +1,7 @@
-
+import RichText from "@/components/RichText";
 import { notFound } from "next/navigation";
 import { getSites } from "@/lib/sites";
+import Link from "next/link";
 
 export async function generateStaticParams() {
   const sites = await getSites();
@@ -28,13 +29,22 @@ export default async function SitePage({
     notFound();
   }
 
-  return (
-    <main>
-      <h1>{site.name}</h1>
-      <p>{site.summary}</p>
-      <p>Localización: {site.location}</p>
-      <p>Altitud: {site.altitude} m</p>
-      <p>Superficie: {site.area} ha</p>
-    </main>
-  );
+  
+return (
+  <main>
+    <Link href="/">Volver al inicio</Link>
+
+    <h1>{site.name}</h1>
+    <p>{site.summary}</p>
+    <p>Localización: {site.location}</p>
+    <p>Altitud: {site.altitude} m</p>
+    <p>Superficie: {site.area} ha</p>
+
+    <section>
+      <h2>Descripción</h2>
+      <RichText content={site.description} />
+    </section>
+  </main>
+);
+
 }

@@ -1,5 +1,6 @@
 import { getWines } from "@/lib/wines";
 import { getSites } from "@/lib/sites";
+import Link from "next/link";
 
 export default async function Home() {
   const [wines, sites] = await Promise.all([
@@ -14,7 +15,11 @@ export default async function Home() {
 
       {wines.map((wine) => (
         <article key={wine.documentId}>
-          <h2>{wine.name}</h2>
+          <h2>
+  <Link href={`/vinos/${wine.slug}`}>
+    {wine.name}
+  </Link>
+</h2>
 
           <p>Tipo: {wine.wineType}</p>
           <p>{wine.summary}</p>
@@ -67,7 +72,11 @@ export default async function Home() {
 
   {sites.map((site) => (
     <article key={site.documentId}>
-      <h3>{site.name}</h3>
+      <h3>
+  <Link href={`/parajes/${site.slug}`}>
+    {site.name}
+  </Link>
+</h3>
 
       <p>{site.summary}</p>
       <p>Localización: {site.location}</p>
