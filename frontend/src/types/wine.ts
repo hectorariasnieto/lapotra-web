@@ -1,26 +1,31 @@
 
-export interface Wine {
-  id: number;
-  documentId: string;
+import type {
+  StrapiDocument,
+  StrapiCollectionResponse,
+} from "./strapi";
+
+import type { StrapiMedia } from "./media";
+import type { Site } from "./site";
+import type { Vintage } from "./vintage";
+
+export type WineType =
+  | "tinto"
+  | "blanco"
+  | "rosado"
+  | "espumoso";
+
+export interface Wine extends StrapiDocument {
   name: string;
   slug: string;
   summary: string | null;
-  wineType: "tinto" | "blanco" | "rosado" | "espumoso";
+  description: unknown[] | null;
+  wineType: WineType;
   featured: boolean | null;
   sortOrder: number | null;
-  createdAt: string;
-  updatedAt: string;
-  publishedAt: string;
+  coverImage?: StrapiMedia | null;
+  gallery?: StrapiMedia[];
+  parajes?: Site[];
+  anadas?: Vintage[];
 }
 
-export interface WinesResponse {
-  data: Wine[];
-  meta: {
-    pagination: {
-      page: number;
-      pageSize: number;
-      pageCount: number;
-      total: number;
-    };
-  };
-}
+export type WinesResponse = StrapiCollectionResponse<Wine>;
