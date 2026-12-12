@@ -2,6 +2,8 @@ import RichText from "@/components/RichText";
 import { notFound } from "next/navigation";
 import { getWines } from "@/lib/wines";
 import Link from "next/link";
+import StrapiImage from "@/components/StrapiImage";
+import StrapiGallery from "@/components/StrapiGallery";
 
 export async function generateStaticParams() {
   const wines = await getWines();
@@ -29,12 +31,18 @@ export default async function WinePage({
     notFound();
   }
 
-  
+
 return (
   <main>
     <Link href="/">Volver al inicio</Link>
 
     <h1>{wine.name}</h1>
+
+    <StrapiImage
+      media={wine.coverImage}
+      alt={wine.name}
+    />
+
     <p>{wine.summary}</p>
     <p>Tipo: {wine.wineType}</p>
 
@@ -42,7 +50,15 @@ return (
       <h2>Descripción</h2>
       <RichText content={wine.description} />
     </section>
+
+    {wine.gallery && wine.gallery.length > 0 && (
+      <section>
+        <h2>Galería de imágenes</h2>
+        <StrapiGallery media={wine.gallery} />
+      </section>
+    )}
   </main>
 );
+
 
 }
